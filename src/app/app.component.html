@@ -1,0 +1,103 @@
+<a class="skip-link" href="#main" (click)="go($event, 'main')">Skip to main content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#home" (click)="go($event, 'home')" aria-label="JobFit Score home">
+      <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#14B8A6" /><path d="m7 12.5 3.2 3.2L17 9" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      JobFit Score
+    </a>
+    <button type="button" class="menu-btn" aria-controls="site-nav" [attr.aria-expanded]="menuOpen()" (click)="toggleMenu()">
+      <span class="visually-hidden">{{ menuOpen() ? 'Close menu' : 'Open menu' }}</span>
+      <span class="menu-icon" aria-hidden="true"></span>
+    </button>
+    @if (menuOpen()) { <div class="nav-backdrop" (click)="closeMenu()" aria-hidden="true"></div> }
+    <nav id="site-nav" class="site-nav" [class.open]="menuOpen()" aria-label="Main navigation">
+      <div class="nav-panel-head">
+        <span>Menu</span>
+        <button type="button" class="menu-close" (click)="closeMenu()" aria-label="Close menu">&times;</button>
+      </div>
+      <ul class="nav-list">
+        @for (n of nav; track n.id) {
+          <li><a [href]="'#' + n.id" (click)="go($event, n.id); closeMenu()">{{ n.label }}</a></li>
+        }
+      </ul>
+    </nav>  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section id="home" class="hero" aria-labelledby="hero-title">
+    <div class="container">
+      <h1 id="hero-title">JobFit Score</h1>
+      <p class="tagline">Optimize your resume for ATS Success</p>
+      <p class="hero-sub">Upload your resume, paste a job description and get an instant ATS score with keyword gaps and practical suggestions. 100% in your browser.</p>
+      <a class="btn btn-accent" href="#upload" (click)="go($event, 'upload')">Get started</a>
+    </div>
+  </section>
+
+  <div class="container stack">
+    <app-resume-upload />
+    <app-jd-input (analyzed)="go($event, 'results')" />
+    <app-score-display />
+    <app-insights />
+    <app-feedback />
+    <app-writing-review />
+    <app-improved-resume />
+
+    <section class="card info" aria-labelledby="about-title" id="about">
+      <h2 id="about-title">About</h2>
+      <p>JobFit Score estimates how well your resume would perform in an Applicant Tracking System. It compares keywords from the job description, checks for key sections and counts quantifiable achievements. The score is an estimate, not a guarantee, and all processing happens locally in your browser.</p>
+      <p class="muted">Scoring (100 points): keyword match 30, job title match 5, key sections 10, quantifiable achievements 10, writing quality 20 (spelling and grammar, professional tone, word variety) and resume quality 25 (length, professional summary, dates and gaps, verb tense, clichés, readability, profile links). Without a job description, only the parts that do not need one are scored.</p>
+    </section>
+
+    <section class="card contact-card" aria-labelledby="contact-title" id="contact">
+      <div class="contact-intro">
+        <span class="avatar" aria-hidden="true">MI</span>
+        <div>
+          <h2 id="contact-title">Contact</h2>
+          <p class="contact-lead">Let's work together</p>
+          <p class="contact-name">Mubin Inamdar <span class="contact-role">Software Developer</span></p>
+          <p class="contact-text">Interested in working together, or have a question about JobFit Score? I'd love to hear from you.</p>
+        </div>
+      </div>
+      <ul class="contact-tiles">
+        <li>
+          <a class="contact-tile" href="mailto:mubinji41100&#64;gmail.com" title="mubinji41100&#64;gmail.com">
+            <span class="tile-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M2 5.5A1.5 1.5 0 0 1 3.5 4h17A1.5 1.5 0 0 1 22 5.5v.6l-10 6.2L2 6.1v-.6Zm0 3L12 14.7 22 8.5v10A1.5 1.5 0 0 1 20.5 20h-17A1.5 1.5 0 0 1 2 18.5v-10Z"/></svg></span>
+            <span class="tile-body"><span class="tile-label">Email</span><span class="tile-value" title="mubinji41100&#64;gmail.com">mubinji41100&#64;gmail.com</span></span>
+            <span class="tile-cta" aria-hidden="true">Send &rarr;</span>
+          </a>
+        </li>
+        <li>
+          <a class="contact-tile" href="https://www.linkedin.com/in/mubin-inamdar" target="_blank" rel="noopener noreferrer" title="linkedin.com/in/mubin-inamdar">
+            <span class="tile-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11.5H3V9.75Zm6.5 0h3.8v1.6h.05c.53-1 1.82-2.05 3.75-2.05 4 0 4.75 2.63 4.75 6.05v5.9h-4v-5.23c0-1.25-.02-2.85-1.74-2.85-1.74 0-2 1.36-2 2.76v5.32h-4V9.75Z"/></svg></span>
+            <span class="tile-body"><span class="tile-label">LinkedIn</span><span class="tile-value">Mubin Inamdar</span></span>
+            <span class="tile-cta" aria-hidden="true">Connect &rarr;</span>
+            <span class="visually-hidden">(opens in a new tab)</span>
+          </a>
+        </li>
+        <li>
+          <a class="contact-tile" href="https://mubin-inamdar-portfolio.vercel.app/" target="_blank" rel="noopener noreferrer" title="mubin-inamdar-portfolio.vercel.app">
+            <span class="tile-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg></span>
+            <span class="tile-body"><span class="tile-label">Portfolio</span><span class="tile-value">View my work</span></span>
+            <span class="tile-cta" aria-hidden="true">Visit &rarr;</span>
+            <span class="visually-hidden">(opens in a new tab)</span>
+          </a>
+        </li>
+      </ul>
+    </section>  </div>
+</main>
+
+<footer class="site-footer" aria-label="Site footer">
+  <div class="container footer-slim">
+    <p class="footer-copy">&copy; {{ year }} JobFit Score &middot; Crafted with <span class="heart" aria-label="love">&#9829;</span> using Angular</p>
+    <ul class="footer-links">
+      <li><a href="#about" (click)="go($event, 'about')">About</a></li>
+      <li><a href="#contact" (click)="go($event, 'contact')">Contact</a></li>
+    </ul>
+    <ul class="social-list">
+      <li><a class="social" href="mailto:mubinji41100&#64;gmail.com" aria-label="Email Mubin Inamdar"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M2 5.5A1.5 1.5 0 0 1 3.5 4h17A1.5 1.5 0 0 1 22 5.5v.6l-10 6.2L2 6.1v-.6Zm0 3L12 14.7 22 8.5v10A1.5 1.5 0 0 1 20.5 20h-17A1.5 1.5 0 0 1 2 18.5v-10Z"/></svg></a></li>
+      <li><a class="social" href="https://www.linkedin.com/in/mubin-inamdar" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile (opens in a new tab)"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11.5H3V9.75Zm6.5 0h3.8v1.6h.05c.53-1 1.82-2.05 3.75-2.05 4 0 4.75 2.63 4.75 6.05v5.9h-4v-5.23c0-1.25-.02-2.85-1.74-2.85-1.74 0-2 1.36-2 2.76v5.32h-4V9.75Z"/></svg></a></li>
+      <li><a class="social" href="https://mubin-inamdar-portfolio.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Portfolio website (opens in a new tab)"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg></a></li>
+    </ul>
+  </div>
+</footer>

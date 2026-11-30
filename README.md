@@ -1,59 +1,41 @@
-# JobFitScore
+# JobFit Score
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.3.
+*Optimize your resume for ATS Success.*
 
-## Development server
+A fully client-side ATS resume checker built with Angular 19. No backend, no database. Resume parsing (pdf.js for PDF, mammoth for DOCX) and scoring all run in the browser.
 
-To start a local development server, run:
+## Features
+- Upload `.pdf` / `.docx` (drag and drop supported) and preview extracted text
+- Paste a job description; keywords are extracted and compared with the resume
+- Score out of 100: 60 keyword match, 20 key sections (Work Experience, Education, Skills), 20 quantifiable achievements
+- Animated radial gauge, progress bars, matched/missing keywords, suggestions
+- WCAG-minded: skip link, labels, focus styles, ARIA roles, reduced-motion support, high-contrast palette
 
+## Structure
+- `src/app/services/ats-checker.service.ts` - `AtsCheckerService` (parsing, keywords, scoring)
+- `src/app/components/` - `ResumeUploadComponent`, `JDInputComponent`, `ScoreDisplayComponent`, `FeedbackComponent`
+
+## Develop
 ```bash
-ng serve
+npm install
+npm start          # http://localhost:4200
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
+## Build
 ```bash
-ng generate component component-name
+npx ng build --configuration production
 ```
+Output: `dist/jobfit-score` (index.html at the root of that folder).
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Deploy to Vercel
+1. Build locally to verify: `ng build --configuration production`.
+2. Push the project to GitHub (`git init`, `git add .`, `git commit`, `git remote add origin ...`, `git push`).
+3. In Vercel choose **Add New > Project** and import the GitHub repo.
+4. Project settings (already provided in `vercel.json`, verify they match):
+   - Framework Preset: Angular
+   - Build Command: `ng build --configuration production`
+   - Output Directory: `dist/jobfit-score`
+   - Install Command: `npm install`
+5. Deploy. Every push to the main branch redeploys automatically.
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+`vercel.json` also rewrites all routes to `index.html`.
